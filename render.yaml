@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: skillbridge
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillbridge-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: skillbridge-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: skillbridge-db
+          property: password
+databases:
+  - name: skillbridge-db
+    plan: free
+    region: singapore
+    databaseName: skillbridge
+    user: skillbridge_user
